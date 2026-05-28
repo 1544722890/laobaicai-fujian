@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老白菜游福建 · 一颗白菜的闽南奇遇</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root {
+  --earth-900: #2b1e10;
+  --earth-800: #4a3828;
+  --earth-700: #6b5340;
+  --earth-600: #8b7355;
+  --earth-300: #d4c5b2;
+  --earth-200: #e8ddd0;
+  --earth-100: #f5f0e8;
+  --clay: #c67b5c;
+  --clay-light: #e8a87c;
+  --tea-green: #7a9a6e;
+  --tea-green-dark: #4a6b3e;
+  --sea-blue: #3a7ca5;
+  --sea-blue-light: #6db3d4;
+  --accent-gold: #d4a843;
+  --accent-red: #c44a3f;
+  --cabbage-green: #8db255;
+  --cabbage-light: #c5d898;
+  --text: #3d2e1e;
+  --text-light: #6b5a4a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif SC', serif;
+  background: var(--earth-100);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── Custom Cursor ── */
+.cursor-dot {
+  width: 12px; height: 12px;
+  background: var(--cabbage-green);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.15s ease;
+}
+.cursor-ring {
+  width: 40px; height: 40px;
+  border: 2px solid var(--clay);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.3s ease, border-color 0.3s;
+}
+
+/* ── Noise Texture Overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(175deg, #f5efe6 0%, #e8dcc8 30%, #d4c8a8 60%, #c5d898 85%, #8db255 100%);
+  overflow: hidden;
+  padding: 2rem;
+}
+
+/* Floating cabbage emojis */
+.hero-bg-float {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.15;
+  animation: floatAround 20s infinite ease-in-out;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-bg-float:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; font-size: 4rem; }
+.hero-bg-float:nth-child(2) { top: 20%; right: 8%; animation-delay: -5s; font-size: 3.5rem; }
+.hero-bg-float:nth-child(3) { bottom: 25%; left: 10%; animation-delay: -10s; font-size: 5rem; }
+.hero-bg-float:nth-child(4) { bottom: 15%; right: 12%; animation-delay: -15s; font-size: 3rem; }
+.hero-bg-float:nth-child(5) { top: 40%; left: 50%; animation-delay: -7s; font-size: 2.5rem; }
+
+@keyframes floatAround {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(-30px) rotate(5deg) scale(1.1); }
+  50% { transform: translateY(-15px) rotate(-3deg) scale(0.95); }
+  75% { transform: translateY(-40px) rotate(2deg) scale(1.05); }
+}
+
+/* Main cabbage character */
+.cabbage-hero {
+  position: relative;
+  z-index: 2;
+  animation: bounceIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.cabbage-hero:hover { transform: scale(1.08) rotate(-3deg); }
+.cabbage-hero:active { transform: scale(0.95); }
+
+.cabbage-svg { width: 200px; height: 200px; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); }
+
+@keyframes bounceIn {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  60% { transform: scale(1.15) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Hero text */
+.hero-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  color: var(--earth-900);
+  text-align: center;
+  z-index: 2;
+  line-height: 1.1;
+  margin-top: 0.3em;
+  animation: fadeSlideUp 0.8s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.hero-title .accent { color: var(--accent-red); display: inline-block; }
+.hero-title .cabbage-word { color: var(--tea-green-dark); display: inline-block; }
+
+.hero-subtitle {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  color: var(--earth-700);
+  text-align: center;
+  z-index: 2;
+  margin-top: 0.8em;
+  letter-spacing: 0.15em;
+  animation: fadeSlideUp 0.8s 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.hero-cta {
+  z-index: 2;
+  margin-top: 2.5em;
+  animation: fadeSlideUp 0.8s 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.hero-cta a {
+  display: inline-block;
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: white;
+  background: var(--tea-green-dark);
+  padding: 0.9em 2.5em;
+  border-radius: 3em;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 30px rgba(74,107,62,0.3);
+  position: relative;
+  overflow: hidden;
+}
+.hero-cta a::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: all 0.5s ease;
+  transform: translate(-50%, -50%);
+}
+.hero-cta a:hover::before { width: 300px; height: 300px; }
+.hero-cta a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(74,107,62,0.4);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  animation: fadeSlideUp 0.8s 1s both, bounceDown 2s 1.5s infinite;
+}
+.scroll-indicator span {
+  display: block;
+  width: 30px; height: 50px;
+  border: 2px solid var(--earth-600);
+  border-radius: 15px;
+  position: relative;
+}
+.scroll-indicator span::after {
+  content: '';
+  position: absolute;
+  top: 8px; left: 50%;
+  transform: translateX(-50%);
+  width: 6px; height: 6px;
+  background: var(--earth-600);
+  border-radius: 50%;
+  animation: scrollDot 2s infinite;
+}
+
+@keyframes scrollDot {
+  0%, 100% { top: 8px; opacity: 1; }
+  50% { top: 28px; opacity: 0.3; }
+}
+@keyframes bounceDown {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Section Styles ── */
+.section {
+  padding: 6rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.section-label {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  color: var(--accent-red);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.section-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: var(--earth-900);
+  margin-bottom: 0.5em;
+  line-height: 1.2;
+}
+.section-desc {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  line-height: 1.9;
+  max-width: 600px;
+}
+
+/* ── Tulou (土楼) Section ── */
+#tulou {
+  background: linear-gradient(180deg, var(--earth-100) 0%, #f8efe0 40%, #f0e0c8 100%);
+}
+.tulou-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+.tulou-visual {
+  position: relative;
+  aspect-ratio: 1;
+}
+.tulou-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px dashed var(--clay);
+  animation: rotateSlow 60s linear infinite;
+}
+.tulou-ring:nth-child(1) { width: 100%; height: 100%; top: 0; left: 0; }
+.tulou-ring:nth-child(2) { width: 70%; height: 70%; top: 15%; left: 15%; animation-direction: reverse; animation-duration: 45s; }
+.tulou-ring:nth-child(3) { width: 40%; height: 40%; top: 30%; left: 30%; animation-duration: 30s; }
+.tulou-ring:nth-child(4) { width: 16%; height: 16%; top: 42%; left: 42%; border-style: solid; border-color: var(--accent-gold); animation: none; }
+
+.tulou-center-icon {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 4rem;
+  z-index: 2;
+}
+
+@keyframes rotateSlow { to { transform: rotate(360deg); } }
+.cabbage-marker {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: markerBounce 2s ease-in-out infinite;
+  z-index: 3;
+}
+@keyframes markerBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.tulou-info .tag {
+  display: inline-block;
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: 0.8rem;
+  background: var(--clay-light);
+  color: white;
+  padding: 0.3em 1em;
+  border-radius: 1em;
+  margin-bottom: 1rem;
+}
+.tulou-info h3 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 2rem;
+  color: var(--earth-900);
+  margin-bottom: 0.5em;
+}
+.tulou-info p {
+  color: var(--text-light);
+  line-height: 2;
+  font-size: 1.05rem;
+}
+
+/* ── Wuyi Mountain (武夷山) Section ── */
+#wuyi {
+  background: linear-gradient(180deg, #f0e0c8 0%, #dce8d0 40%, #c8dcc0 100%);
+  padding-top: 8rem;
+}
+.wuyi-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+.wuyi-mountains {
+  position: relative;
+  height: 350px;
+}
+.mountain {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 120px solid transparent;
+  border-right: 120px solid transparent;
+  border-bottom-style: solid;
+  transition: transform 0.5s ease;
+}
+.mountain:hover { transform: translateY(-10px); }
+.mountain-1 { left: -20px; border-bottom: 250px solid #6b8e5a; }
+.mountain-2 { left: 80px; border-bottom: 300px solid #5a7d4a; z-index: 1; }
+.mountain-3 { left: 180px; border-bottom: 220px solid #7a9e6a; z-index: 2; }
+.mountain-4 { left: 260px; border-bottom: 280px solid #4a6b3e; }
+
+.mountain-mist {
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to top, rgba(255,255,255,0.5), transparent);
+  animation: mistFloat 8s ease-in-out infinite;
+}
+@keyframes mistFloat {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(20px) scaleY(1.3); }
+}
+.cabbage-hiker {
+  position: absolute;
+  bottom: 20px;
+  right: 40px;
+  font-size: 3rem;
+  animation: hikerWalk 3s ease-in-out infinite;
+  z-index: 3;
+}
+@keyframes hikerWalk {
+  0%, 100% { transform: translateX(0) rotate(-5deg); }
+  25% { transform: translateX(15px) rotate(0deg); }
+  50% { transform: translateX(0) rotate(5deg); }
+  75% { transform: translateX(-15px) rotate(0deg); }
+}
+
+/* ── Gulangyu (鼓浪屿) Section ── */
+#gulangyu {
+  background: linear-gradient(180deg, #c8dcc0 0%, #d4e8f0 40%, #b8d8e8 100%);
+}
+.gulangyu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+.piano-keys {
+  display: flex;
+  gap: 3px;
+  height: 120px;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+}
+.piano-key {
+  flex: 1;
+  background: white;
+  border-radius: 0 0 4px 4px;
+  border: 1px solid #ddd;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  animation: none;
+}
+.piano-key.black {
+  background: var(--earth-900);
+  height: 70%;
+  margin-left: -8px;
+  margin-right: -8px;
+  z-index: 1;
+  border-radius: 0 0 3px 3px;
+  border: none;
+}
+.piano-key:hover { background: var(--cabbage-light); transform: scaleY(0.95); }
+.piano-key.black:hover { background: #555; }
+
+.wave-container {
+  position: relative;
+  height: 80px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(58,124,165,0.1);
+}
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: -50%;
+  width: 200%;
+  height: 60px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent, transparent 40px,
+    rgba(58,124,165,0.2) 40px, rgba(58,124,165,0.2) 41px
+  );
+  border-radius: 40%;
+  animation: waveDrift 6s linear infinite;
+}
+.wave:nth-child(2) {
+  bottom: 10px;
+  animation-duration: 8s;
+  animation-direction: reverse;
+  opacity: 0.6;
+}
+@keyframes waveDrift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+
+/* ── Tea Culture Section ── */
+#tea {
+  background: linear-gradient(180deg, #b8d8e8 0%, #f5efe6 100%);
+  padding-bottom: 8rem;
+}
+.tea-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.tea-card {
+  background: white;
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.tea-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--tea-green);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.tea-card:hover::before { transform: scaleX(1); }
+.tea-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+}
+.tea-card .icon {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 0.8rem;
+  transition: transform 0.4s ease;
+}
+.tea-card:hover .icon { transform: scale(1.2) rotate(-10deg); }
+.tea-card h4 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.6rem;
+  color: var(--earth-900);
+  margin-bottom: 0.5em;
+}
+.tea-card p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* ── Gallery / Snack Grid ── */
+#snacks {
+  background: linear-gradient(180deg, #f5efe6 0%, #faf7f0 100%);
+  padding-bottom: 8rem;
+}
+.snack-marquee {
+  display: flex;
+  gap: 1.5rem;
+  overflow: hidden;
+  margin-top: 3rem;
+  -webkit-mask: linear-gradient(90deg, transparent, white 15%, white 85%, transparent);
+  mask: linear-gradient(90deg, transparent, white 15%, white 85%, transparent);
+}
+.snack-track {
+  display: flex;
+  gap: 1.5rem;
+  animation: marqueeScroll 30s linear infinite;
+}
+.snack-item {
+  flex-shrink: 0;
+  width: 180px;
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease;
+}
+.snack-item:hover { transform: scale(1.05); }
+.snack-item .snack-emoji { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+.snack-item .snack-name {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  font-size: 1rem;
+  color: var(--earth-800);
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Footer ── */
+.footer {
+  background: var(--earth-900);
+  color: var(--earth-200);
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.footer .big-cabbage {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: gentleBob 3s ease-in-out infinite;
+}
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.footer h2 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 2.5rem;
+  color: var(--cabbage-light);
+  margin-bottom: 0.5em;
+}
+.footer p {
+  color: var(--earth-300);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.footer .heart { color: var(--accent-red); display: inline-block; animation: gentleBob 1.5s ease-in-out infinite; }
+
+/* ── Parallax / Reveal on Scroll ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .tulou-grid, .wuyi-layout, .gulangyu-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .tea-cards { grid-template-columns: 1fr; }
+  .tulou-visual { aspect-ratio: auto; height: 300px; }
+  .mountain { border-left-width: 60px; border-right-width: 60px; }
+  .mountain-1 { left: -10px; border-bottom-width: 150px; }
+  .mountain-2 { left: 40px; border-bottom-width: 200px; }
+  .mountain-3 { left: 90px; border-bottom-width: 130px; }
+  .mountain-4 { left: 130px; border-bottom-width: 180px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="hero-bg-float">🥬</div>
+  <div class="hero-bg-float">⛰️</div>
+  <div class="hero-bg-float">🍵</div>
+  <div class="hero-bg-float">🏠</div>
+  <div class="hero-bg-float">🌊</div>
+
+  <div class="cabbage-hero" id="cabbageHero">
+    <svg class="cabbage-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer leaves -->
+      <ellipse cx="100" cy="110" rx="85" ry="70" fill="#7a9e4b"/>
+      <ellipse cx="65" cy="95" rx="55" ry="60" fill="#8db255" transform="rotate(-15 65 95)"/>
+      <ellipse cx="145" cy="90" rx="50" ry="58" fill="#8db255" transform="rotate(12 145 90)"/>
+      <!-- Middle leaves -->
+      <ellipse cx="85" cy="100" rx="45" ry="50" fill="#a3c96b" transform="rotate(-5 85 100)"/>
+      <ellipse cx="120" cy="98" rx="42" ry="48" fill="#a8d070" transform="rotate(8 120 98)"/>
+      <!-- Inner leaves -->
+      <ellipse cx="100" cy="95" rx="35" ry="40" fill="#c5d898"/>
+      <ellipse cx="90" cy="88" rx="28" ry="35" fill="#d4e8a8" transform="rotate(-8 90 88)"/>
+      <ellipse cx="110" cy="90" rx="25" ry="33" fill="#dcecb0" transform="rotate(6 110 90)"/>
+      <!-- Core -->
+      <ellipse cx="100" cy="85" rx="18" ry="22" fill="#f0f5d0"/>
+      <!-- Face -->
+      <circle cx="90" cy="80" r="4" fill="#3d2e1e"/> <!-- left eye -->
+      <circle cx="112" cy="80" r="4" fill="#3d2e1e"/> <!-- right eye -->
+      <circle cx="91" cy="79" r="1.5" fill="white"/>
+      <circle cx="113" cy="79" r="1.5" fill="white"/>
+      <path d="M 94 92 Q 101 100 108 92" stroke="#3d2e1e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Blush -->
+      <ellipse cx="80" cy="88" rx="8" ry="5" fill="#e8a87c" opacity="0.5"/>
+      <ellipse cx="120" cy="88" rx="8" ry="5" fill="#e8a87c" opacity="0.5"/>
+      <!-- Little legs -->
+      <ellipse cx="88" cy="175" rx="12" ry="8" fill="#8db255"/>
+      <ellipse cx="112" cy="175" rx="12" ry="8" fill="#8db255"/>
+    </svg>
+  </div>
+
+  <h1 class="hero-title">
+    老<span class="cabbage-word">白菜</span><br>
+    <span class="accent">游福建</span>
+  </h1>
+  <p class="hero-subtitle">一颗白菜的闽南奇幻漂流 🥬✨</p>
+  <div class="hero-cta">
+    <a href="#tulou">🌿 跟着白菜出发！</a>
+  </div>
+
+  <div class="scroll-indicator"><span></span></div>
+</header>
+
+<!-- ═══════════ 土楼 ═══════════ -->
+<section class="section" id="tulou">
+  <div class="section-inner">
+    <span class="section-label reveal">第一站</span>
+    <h2 class="section-title reveal">永定土楼 · 白菜回老家</h2>
+    <p class="section-desc reveal">老白菜说，这圆圆的土楼，看着就像一颗巨大的卷心菜！一圈一圈的，住着几百号人，热闹得很。走进土楼，老白菜感受到了"家"的味道 —— 毕竟大家都是圆滚滚的嘛。</p>
+
+    <div class="tulou-grid">
+      <div class="tulou-visual reveal">
+        <div class="tulou-ring"></div>
+        <div class="tulou-ring"></div>
+        <div class="tulou-ring"></div>
+        <div class="tulou-ring"></div>
+        <div class="tulou-center-icon">🥬</div>
+        <div class="cabbage-marker" style="top: -10px; right: 30px;">📸</div>
+        <div class="cabbage-marker" style="bottom: 10px; left: 20px; animation-delay: 0.7s;">💚</div>
+      </div>
+      <div class="tulou-info reveal">
+        <span class="tag">世界文化遗产</span>
+        <h3>东方古城堡</h3>
+        <p>福建土楼，被联合国教科文组织列入世界遗产名录。这些建于明清时期的夯土建筑，宛如天上落下的飞碟，又似地上长出的蘑菇。老白菜站在土楼中央的天井里，抬头望天，感觉自己变成了一颗幸福的"土楼白菜"。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 武夷山 ═══════════ -->
+<section class="section" id="wuyi">
+  <div class="section-inner">
+    <span class="section-label reveal">第二站</span>
+    <h2 class="section-title reveal">武夷山 · 白菜爬山记</h2>
+    <p class="section-desc reveal">"爬山？我是白菜诶！" 虽然嘴上这么说，老白菜还是迈着小短腿，一步一步爬上了天游峰。站在峰顶，云海在脚下翻涌，九曲溪如玉带环绕 —— 白菜觉得自己是世界上最牛的白菜了。</p>
+
+    <div class="wuyi-layout">
+      <div class="reveal">
+        <span class="tag">世界自然与文化双遗产</span>
+        <h3 style="font-family:'Ma Shan Zheng',cursive;font-size:2rem;color:var(--earth-900);margin:0.5em 0;">碧水丹山 · 奇秀甲东南</h3>
+        <p style="color:var(--text-light);line-height:2;font-size:1.05rem;">武夷山以丹霞地貌著称，九曲溪蜿蜒流过三十六峰。老白菜坐着竹筏顺流而下，两岸青山如画，船工唱着山歌，白菜也跟着摇头晃脑。到了岸边，一杯大红袍下肚，"啊～这才是生活！"</p>
+      </div>
+      <div class="wuyi-mountains reveal">
+        <div class="mountain mountain-1"></div>
+        <div class="mountain mountain-2"></div>
+        <div class="mountain mountain-3"></div>
+        <div class="mountain mountain-4"></div>
+        <div class="mountain-mist"></div>
+        <div class="mountain-mist" style="bottom:20px;animation-delay:4s;height:50px;opacity:0.6;"></div>
+        <div class="cabbage-hiker">🥬🧗</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 鼓浪屿 ═══════════ -->
+<section class="section" id="gulangyu">
+  <div class="section-inner">
+    <span class="section-label reveal">第三站</span>
+    <h2 class="section-title reveal">鼓浪屿 · 白菜与钢琴</h2>
+    <p class="section-desc reveal">鼓浪屿被誉为"钢琴之岛"。老白菜虽然没手指，但还是坐在百年老别墅的钢琴前，用叶子拍了拍琴键，弹出了一首《白菜幻想曲》。海风、琴声、老别墅 —— 文艺白菜的一天。</p>
+
+    <div class="gulangyu-grid">
+      <div class="reveal">
+        <div class="piano-keys">
+          <div class="piano-key" style="animation: pressKey 1.5s 0s infinite;"></div>
+          <div class="piano-key black" style="animation: pressKey 1.5s 0.2s infinite;"></div>
+          <div class="piano-key" style="animation: pressKey 1.5s 0.4s infinite;"></div>
+          <div class="piano-key black" style="animation: pressKey 1.5s 0.6s infinite;"></div>
+          <div class="piano-key" style="animation: pressKey 1.5s 0.8s infinite;"></div>
+          <div class="piano-key" style="animation: pressKey 1.5s 1s infinite;"></div>
+          <div class="piano-key black" style="animation: pressKey 1.5s 1.2s infinite;"></div>
+          <div class="piano-key" style="animation: pressKey 1.5s 1.4s infinite;"></div>
+          <div class="piano-key" style="animation: pressKey 1.5s 0.3s infinite;"></div>
+          <div class="piano-key black" style="animation: pressKey 1.5s 0.9s infinite;"></div>
+          <div class="piano-key" style="animation: pressKey 1.5s 0.5s infinite;"></div>
+          <div class="piano-key" style="animation: pressKey 1.5s 1.1s infinite;"></div>
+          <div class="piano-key black" style="animation: pressKey 1.5s 0.7s infinite;"></div>
+          <div class="piano-key" style="animation: pressKey 1.5s 0.15s infinite;"></div>
+        </div>
+        <div class="wave-container">
+          <div class="wave"></div>
+          <div class="wave"></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="tag">世界文化遗产</span>
+        <h3 style="font-family:'Ma Shan Zheng',cursive;font-size:2rem;color:var(--earth-900);margin:0.5em 0;">海上花园</h3>
+        <p style="color:var(--text-light);line-height:2;font-size:1.05rem;">鼓浪屿的每一条小巷都藏着故事。老白菜在龙头路吃了鱼丸、沙茶面、海蛎煎，肚子吃得圆滚滚的，躺在沙滩上晒着太阳，听着远处传来的钢琴声，感叹："当一颗白菜，真好啊。"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes pressKey {
+  0%, 100% { transform: scaleY(1); background: white; }
+  50% { transform: scaleY(0.9); background: #e8f0d0; }
+}
+</style>
+
+<!-- ═══════════ 茶文化 ═══════════ -->
+<section class="section" id="tea">
+  <div class="section-inner">
+    <span class="section-label reveal">深度体验</span>
+    <h2 class="section-title reveal">一叶一世界 · 白菜品茶</h2>
+    <p class="section-desc reveal">福建是茶的故乡。老白菜深入茶山，从采摘到冲泡，体验了完整的茶文化之旅。对了，白菜泡的茶，有一股独特的清香哦～</p>
+
+    <div class="tea-cards">
+      <div class="tea-card reveal" style="transition-delay: 0.1s;">
+        <span class="icon">🍵</span>
+        <h4>大红袍</h4>
+        <p>武夷岩茶之王，长在九龙窠的岩壁上。老白菜喝了一口，眼睛瞪得圆圆的："哇，岩韵！"</p>
+      </div>
+      <div class="tea-card reveal" style="transition-delay: 0.2s;">
+        <span class="icon">🌸</span>
+        <h4>铁观音</h4>
+        <p>安溪的乌龙茶，兰花香气迷人。白菜说喝完感觉自己也变香了，从此改名"铁白菜"。</p>
+      </div>
+      <div class="tea-card reveal" style="transition-delay: 0.3s;">
+        <span class="icon">🌼</span>
+        <h4>茉莉花茶</h4>
+        <p>福州的茉莉花与绿茶窨制而成。老白菜的最爱，"白菜配茉莉，绝了！"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 美食 ═══════════ -->
+<section class="section" id="snacks">
+  <div class="section-inner">
+    <span class="section-label reveal">吃吃吃</span>
+    <h2 class="section-title reveal">老白菜的美食日记</h2>
+    <p class="section-desc reveal">作为一个吃货白菜，来福建怎么能不吃？以下是老白菜的美食打卡记录，各位人类朋友也可以参考哦～</p>
+
+    <div class="snack-marquee">
+      <div class="snack-track">
+        <div class="snack-item"><span class="snack-emoji">🐟</span><span class="snack-name">鱼丸汤</span></div>
+        <div class="snack-item"><span class="snack-emoji">🍜</span><span class="snack-name">沙茶面</span></div>
+        <div class="snack-item"><span class="snack-emoji">🦪</span><span class="snack-name">海蛎煎</span></div>
+        <div class="snack-item"><span class="snack-emoji">🥮</span><span class="snack-name">芋泥饼</span></div>
+        <div class="snack-item"><span class="snack-emoji">🍲</span><span class="snack-name">佛跳墙</span></div>
+        <div class="snack-item"><span class="snack-emoji">🍡</span><span class="snack-name">四果汤</span></div>
+        <div class="snack-item"><span class="snack-emoji">🦀</span><span class="snack-name">姜母鸭</span></div>
+        <div class="snack-item"><span class="snack-emoji">🥟</span><span class="snack-name">肉燕</span></div>
+        <div class="snack-item"><span class="snack-emoji">🧋</span><span class="snack-name">烧仙草</span></div>
+        <div class="snack-item"><span class="snack-emoji">🍚</span><span class="snack-name">咸饭</span></div>
+        <!-- Duplicate for seamless loop -->
+        <div class="snack-item"><span class="snack-emoji">🐟</span><span class="snack-name">鱼丸汤</span></div>
+        <div class="snack-item"><span class="snack-emoji">🍜</span><span class="snack-name">沙茶面</span></div>
+        <div class="snack-item"><span class="snack-emoji">🦪</span><span class="snack-name">海蛎煎</span></div>
+        <div class="snack-item"><span class="snack-emoji">🥮</span><span class="snack-name">芋泥饼</span></div>
+        <div class="snack-item"><span class="snack-emoji">🍲</span><span class="snack-name">佛跳墙</span></div>
+        <div class="snack-item"><span class="snack-emoji">🍡</span><span class="snack-name">四果汤</span></div>
+        <div class="snack-item"><span class="snack-emoji">🦀</span><span class="snack-name">姜母鸭</span></div>
+        <div class="snack-item"><span class="snack-emoji">🥟</span><span class="snack-name">肉燕</span></div>
+        <div class="snack-item"><span class="snack-emoji">🧋</span><span class="snack-name">烧仙草</span></div>
+        <div class="snack-item"><span class="snack-emoji">🍚</span><span class="snack-name">咸饭</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ Footer ═══════════ -->
+<footer class="footer">
+  <span class="big-cabbage">🥬</span>
+  <h2>老白菜等你来福建！</h2>
+  <p>福建有山有海、有茶有菜、有意有爱<br>
+  一颗白菜都能玩得这么开心，你还不来吗？<br>
+  <span style="margin-top:1rem;display:inline-block;">老白菜在福建，等你 <span class="heart">❤️</span></span></p>
+  <p style="margin-top:2rem;font-size:0.85rem;color:var(--earth-600);">Made with 🥬 by 老白菜旅行团 · 福建文旅虚拟代言白菜</p>
+</footer>
+
+<script>
+// ── Custom Cursor ──
+const dot = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  dot.style.left = mouseX + 'px';
+  dot.style.top = mouseY + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  ring.style.left = (ringX - 20) + 'px';
+  ring.style.top = (ringY - 20) + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// ── Hover effect on links/buttons ──
+document.querySelectorAll('a, button, .tea-card, .snack-item, .cabbage-hero').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    ring.style.transform = 'scale(1.8)';
+    ring.style.borderColor = 'var(--cabbage-green)';
+    dot.style.transform = 'scale(1.5)';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.transform = 'scale(1)';
+    ring.style.borderColor = 'var(--clay)';
+    dot.style.transform = 'scale(1)';
+  });
+});
+
+// ── Scroll Reveal ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+revealEls.forEach(el => observer.observe(el));
+
+// ── Cabbage Hero Click ──
+document.getElementById('cabbageHero').addEventListener('click', function() {
+  this.style.animation = 'none';
+  this.offsetHeight;
+  this.style.animation = 'bounceIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards';
+
+  // Spawn mini cabbages
+  for (let i = 0; i < 8; i++) {
+    const mini = document.createElement('span');
+    mini.textContent = '🥬';
+    mini.style.cssText = `
+      position: fixed;
+      left: ${mouseX}px;
+      top: ${mouseY}px;
+      font-size: ${1.5 + Math.random() * 2}rem;
+      pointer-events: none;
+      z-index: 9999;
+      transition: all ${0.8 + Math.random() * 0.6}s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      opacity: 1;
+    `;
+    document.body.appendChild(mini);
+
+    requestAnimationFrame(() => {
+      mini.style.transform = `translate(${(Math.random()-0.5)*300}px, ${(Math.random()-0.5)*300 - 100}px) rotate(${(Math.random()-0.5)*720}deg)`;
+      mini.style.opacity = '0';
+    });
+
+    setTimeout(() => mini.remove(), 1500);
+  }
+});
+
+// ── Piano key hover sound (visual only) ──
+document.querySelectorAll('.piano-key').forEach(key => {
+  key.addEventListener('mouseenter', () => {
+    key.style.background = 'var(--cabbage-light)';
+    key.style.transform = 'scaleY(0.9)';
+  });
+  key.addEventListener('mouseleave', () => {
+    key.style.background = '';
+    key.style.transform = '';
+  });
+});
+
+// ── Parallax on hero ──
+window.addEventListener('scroll', () => {
+  const scrolled = window.pageYOffset;
+  document.querySelectorAll('.hero-bg-float').forEach((el, i) => {
+    const speed = 0.3 + i * 0.1;
+    el.style.transform = `translateY(${scrolled * speed}px)`;
+  });
+});
+</script>
+
+</body>
+</html>
